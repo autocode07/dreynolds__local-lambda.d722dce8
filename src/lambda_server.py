@@ -26,10 +26,6 @@ def configure_logging(debug: str, format=None) -> None:
 def register_methods(config):
     for url, method_config in config.get("endpoints", {}).items():
         method_config = {k.upper(): v for k, v in method_config.items()}
-        try:
-            server_methods.register(url, method_config)
-        except AlreadyRegistered:
-            LOG.debug("%s already registered, ignoring", url)
 
 
 def main() -> None:
